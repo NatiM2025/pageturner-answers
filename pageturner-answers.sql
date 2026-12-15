@@ -150,6 +150,37 @@ JOIN reviews ON books.book_id = reviews.book_id
 GROUP BY books.book_id, books.title;
 
 -- ******************************************************************************
+-- Q22
+-- Find books priced above the average book price
+SELECT title, price
+FROM books
+WHERE price > (SELECT AVG(price) FROM books);
+
+
+-- Q23
+-- Find books that have never been ordered
+SELECT books.title AS never_ordered
+FROM books
+WHERE books.book_id NOT IN (SELECT book_id FROM order_items);
+
+
+-- Q24
+-- Find customers who have never placed an order
+SELECT CONCAT(customers.first_name, ' ', customers.last_name) AS never_ordered
+FROM customers
+WHERE customers.customer_id NOT IN (SELECT customer_id FROM orders);
+
+
+-- Q25
+-- Find the book with the most reviews
+SELECT books.title, COUNT(reviews.review_id) AS review_count
+FROM books
+JOIN reviews ON books.book_id = reviews.book_id
+GROUP BY books.book_id, books.title
+ORDER BY review_count DESC
+LIMIT 1;
+
+
 
 select *
 from books;
