@@ -97,6 +97,61 @@ group by status;
 
 
 
+-- ***************************************************************************************
+
+-- Q15
+-- List book title with authors name
+SELECT books.title, CONCAT(authors.first_name,' ',authors.last_name) as author_full_name
+FROM books
+JOIN authors ON authors.author_id = books.author_id;
+
+
+-- Q16
+-- List book title with genre name
+SELECT books.title, genres.name
+FROM books
+JOIN genres ON genres.genre_id = books.genre_id;
+
+
+-- Q17
+-- Show each order id, date, and customer full name
+SELECT orders.order_id, orders.order_date,CONCAT(customers.first_name, ' ', customers.last_name) AS customer_full_name
+FROM orders
+JOIN customers ON customers.customer_id = orders.customer_id;
+
+
+-- Q18
+-- Show each order item book title, quantity, and unit price
+SELECT books.title, order_items.quantity, order_items.unit_price
+FROM books
+JOIN order_items ON books.book_id = order_items.book_id;
+
+
+-- Q19
+-- Show every author and how many books they wrote
+SELECT authors.first_name, authors.last_name, COUNT(books.book_id) AS book_count
+FROM authors
+LEFT JOIN books ON authors.author_id = books.author_id
+GROUP BY authors.author_id, authors.first_name, authors.last_name;
+
+-- Q20
+-- Show every customer's full name and how many orders they placed
+SELECT CONCAT(customers.first_name, ' ', customers.last_name) AS customer_name,COUNT(orders.order_id) AS order_count
+FROM customers
+LEFT JOIN orders ON customers.customer_id = orders.customer_id
+GROUP BY customers.customer_id, customers.first_name, customers.last_name;
+
+
+-- Q21
+-- Show each reviewed book's title and its average rating
+SELECT books.title, ROUND(AVG(reviews.rating), 1) AS avg_rating
+FROM books
+JOIN reviews ON books.book_id = reviews.book_id
+GROUP BY books.book_id, books.title;
+
+-- ******************************************************************************
 
 select *
-from orders;
+from books;
+
+
