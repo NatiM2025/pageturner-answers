@@ -180,6 +180,60 @@ GROUP BY books.book_id, books.title
 ORDER BY review_count DESC
 LIMIT 1;
 
+-- *******************************************************************************
+
+-- Q26
+-- Find the book that has sold the most total copies
+SELECT books.title, SUM(order_items.quantity) AS total_copies_sold
+FROM books
+JOIN order_items ON books.book_id = order_items.book_id
+GROUP BY books.book_id, books.title
+ORDER BY total_copies_sold DESC
+LIMIT 1;
+
+
+
+-- Q27
+-- Show total revenue by genre, highest first
+SELECT genres.name, SUM(order_items.quantity * order_items.unit_price) AS total_revenue
+FROM books
+JOIN order_items ON books.book_id = order_items.book_id
+JOIN genres ON books.genre_id = genres.genre_id
+GROUP BY genres.name
+ORDER BY total_revenue DESC;
+
+
+-- Q28
+-- Show each customer's total spent, highest first (customers with no orders left out)
+SELECT CONCAT(customers.first_name, ' ', customers.last_name) AS customer_name,SUM(order_items.quantity * order_items.unit_price) AS total_spent
+FROM customers
+JOIN orders ON customers.customer_id = orders.customer_id
+JOIN order_items ON orders.order_id = order_items.order_id
+GROUP BY customers.customer_id, customers.first_name, customers.last_name
+ORDER BY total_spent DESC;
+
+
+-- Q29
+-- Find the author with the highest average review rating
+SELECT CONCAT(authors.first_name, ' ', authors.last_name) AS author_name,
+       ROUND(AVG(reviews.rating), 1) AS avg_rating
+FROM authors
+JOIN books ON authors.author_id = books.author_id
+JOIN reviews ON books.book_id = reviews.book_id
+GROUP BY authors.author_id, authors.first_name, authors.last_name
+ORDER BY avg_rating DESC
+LIMIT 1;
+
+-- Q30
+-- For each genre, find the most expensive book
+SELECT genres.name, books.title, books.price
+FROM genres
+JOIN books ON books.genre_id = genres.genre_id
+WHERE books.price = (
+    SELECT MAX(b2.price)
+    FROM books b2
+    WHERE b2.genre_id = books.genre_id
+);
 
 
 select *
